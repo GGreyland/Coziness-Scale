@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Шкала Уюта</title>
+  <title>Шкала уюта</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --fireplace-image: url('https://images.unsplash.com/photo-1544614372-97565502985d?auto=format&fit=crop&w=1200&q=85');
+      /* 1. ФОН САЙТА / ФОРУМА (вставьте сюда ссылку на фоновую картинку темы) */
+      --site-bg-image: url('bg.png');
+
+      /* 2. КАРТИНКА КАМИНА ВНУТРИ ВИДЖЕТА */
+      --fireplace-image: url('bg.png');
+
       --warmth-ratio: 0;
       --glow-color: rgba(140, 195, 255, 0.25);
       --border-light: rgba(255, 255, 255, 0.25);
@@ -19,27 +24,55 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Фон страницы с эффектом затемнения/высветления */
     body {
-      background: transparent;
+      margin: 0;
+      padding: 10px 6px;
       font-family: 'Montserrat', sans-serif;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: flex-start;
       min-height: 100vh;
-      padding: 10px;
+      background-image: var(--site-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
       overflow-x: hidden;
     }
 
+    /* Накладываемый слой затемнения/высветления на картинку сайта */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      transition: background 0.5s ease;
+      pointer-events: none;
+    }
+
+    /* Тёмный режим: глубокое затемнение */
+    body.theme-dark::before {
+      background: radial-gradient(circle at center, rgba(16, 12, 10, 0.78) 0%, rgba(9, 7, 6, 0.92) 100%);
+    }
+
+    /* Светлый режим: морозное высветление */
+    body.theme-light::before {
+      background: radial-gradient(circle at center, rgba(246, 242, 236, 0.75) 0%, rgba(225, 218, 208, 0.88) 100%);
+    }
+
+    /* === ОСНОВНОЙ КОНТЕЙНЕР ВИДЖЕТА === */
     .hh-widget {
       position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 680px;
-      padding: 30px;
-      border-radius: 26px;
+      margin: 0 auto;
+      padding: 26px 28px;
+      border-radius: 24px;
       background-color: #1a120e;
       border: 1px solid var(--border-light);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 50px var(--glow-color), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 45px var(--glow-color), inset 0 1px 2px rgba(255, 255, 255, 0.35);
       color: #fdf8f2;
       overflow: hidden;
       transition: box-shadow 1.2s ease, border-color 1.2s ease;
@@ -60,14 +93,14 @@
 
     @keyframes hh-fire-flicker {
       0% { transform: scale(1); }
-      100% { transform: scale(1.06) translateY(2px); }
+      100% { transform: scale(1.05) translateY(2px); }
     }
 
     .hh-glass-veil {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(20, 14, 11, 0.72) 0%, rgba(28, 18, 12, 0.52) 50%, rgba(18, 11, 8, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(20, 14, 11, 0.74) 0%, rgba(28, 18, 12, 0.54) 50%, rgba(18, 11, 8, 0.84) 100%);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
     }
@@ -76,7 +109,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      border-radius: 26px;
+      border-radius: 24px;
       background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(180, 225, 255, 0.22) 100%);
       box-shadow: inset 0 0 35px rgba(170, 220, 255, 0.3);
       opacity: calc(1 - var(--warmth-ratio));
@@ -105,18 +138,19 @@
       0% { transform: translateY(0) scale(1); opacity: 0; }
       20% { opacity: 0.9; }
       80% { opacity: 0.5; }
-      100% { transform: translateY(-300px) translateX(28px) scale(0.1); opacity: 0; }
+      100% { transform: translateY(-280px) translateX(25px) scale(0.1); opacity: 0; }
     }
 
+    /* === ШАПКА === */
     .hh-header {
       position: relative;
       z-index: 3;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
@@ -126,7 +160,7 @@
       font-weight: 600;
       letter-spacing: 3.5px;
       color: #ffd199;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: uppercase;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
@@ -142,39 +176,51 @@
       text-shadow: 0 2px 15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 150, 50, 0.45);
     }
 
-    .hh-audio-btn {
+    .hh-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Кнопки в шапке (Звук и Тема) */
+    .hh-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       background: rgba(25, 18, 14, 0.55);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 200, 140, 0.38);
-      padding: 10px 18px;
+      padding: 8px 14px;
       border-radius: 40px;
       color: #fff3e6;
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.3s ease;
       white-space: nowrap;
     }
 
+    .hh-btn:hover {
+      background: rgba(255, 140, 40, 0.28);
+      border-color: rgba(255, 210, 150, 0.8);
+    }
+
     .hh-audio-btn.playing {
       background: linear-gradient(135deg, rgba(255, 115, 20, 0.55), rgba(255, 175, 50, 0.3));
       border-color: #ffae52;
       color: #fff;
-      box-shadow: 0 0 22px rgba(255, 130, 30, 0.55);
+      box-shadow: 0 0 20px rgba(255, 130, 30, 0.5);
     }
 
     .hh-eq {
       display: none;
       align-items: flex-end;
       gap: 2px;
-      height: 12px;
+      height: 11px;
     }
     .hh-audio-btn.playing .hh-eq { display: inline-flex; }
     .hh-eq span {
@@ -183,19 +229,20 @@
       border-radius: 2px;
       animation: hh-eq-bar 0.7s infinite ease-in-out;
     }
-    .hh-eq span:nth-child(1) { height: 6px; }
-    .hh-eq span:nth-child(2) { height: 12px; animation-delay: 0.2s; }
-    .hh-eq span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+    .hh-eq span:nth-child(1) { height: 5px; }
+    .hh-eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .hh-eq span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
 
     @keyframes hh-eq-bar {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
     }
 
+    /* === КАРТОЧКА ШКАЛЫ === */
     .hh-progress-wrap {
       position: relative;
       z-index: 3;
-      padding: 20px 22px;
+      padding: 18px 20px;
       border-radius: 18px;
       background: rgba(20, 14, 11, 0.58);
       backdrop-filter: blur(14px) saturate(130%);
@@ -208,7 +255,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hh-counter-label { font-size: 13px; color: #efe2d5; }
@@ -216,7 +263,7 @@
 
     .hh-percent-value {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
       color: var(--accent-gold);
       line-height: 0.9;
@@ -226,7 +273,7 @@
     .hh-bar-track {
       position: relative;
       width: 100%;
-      height: 16px;
+      height: 15px;
       background: rgba(0, 0, 0, 0.6);
       border-radius: 12px;
       padding: 2px;
@@ -243,14 +290,14 @@
       transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hh-milestones-markers { position: relative; height: 12px; margin-top: 6px; }
+    .hh-milestones-markers { position: relative; height: 11px; margin-top: 5px; }
     .hh-marker { position: absolute; top: 0; transform: translateX(-50%); font-size: 9px; color: rgba(255, 255, 255, 0.55); }
 
     .hh-subbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 11px;
       color: rgba(255, 255, 255, 0.65);
     }
@@ -269,8 +316,8 @@
       display: none;
       position: relative;
       z-index: 3;
-      margin-top: 12px;
-      padding: 14px;
+      margin-top: 10px;
+      padding: 12px;
       border-radius: 14px;
       background: rgba(15, 10, 8, 0.72);
       backdrop-filter: blur(14px);
@@ -280,7 +327,7 @@
 
     .hh-checker-textarea {
       width: 100%;
-      height: 68px;
+      height: 60px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
@@ -293,39 +340,40 @@
     }
 
     .hh-checker-result {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 12px;
       display: flex;
       justify-content: space-between;
     }
 
+    /* === НАГРАДЫ === */
     .hh-unlocks {
       position: relative;
       z-index: 3;
-      margin-top: 18px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .hh-unlock-card {
       display: none;
       align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
-      border-radius: 14px;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 13px;
       background: linear-gradient(90deg, rgba(40, 24, 14, 0.78) 0%, rgba(25, 16, 11, 0.65) 100%);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 185, 95, 0.38);
       border-left: 3px solid #ffaa44;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 145, 35, 0.25);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 145, 35, 0.25);
     }
     .hh-unlock-card.active { display: flex; }
 
-    .hh-unlock-icon { font-size: 20px; flex-shrink: 0; }
+    .hh-unlock-icon { font-size: 18px; flex-shrink: 0; }
     .hh-unlock-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #fff6eb;
       text-shadow: 0 0 12px rgba(255, 180, 75, 0.95);
@@ -335,20 +383,21 @@
       background: linear-gradient(90deg, rgba(75, 42, 12, 0.85) 0%, rgba(45, 22, 10, 0.75) 100%);
       border-color: rgba(255, 215, 90, 0.65);
       border-left: 4px solid #ffd700;
-      box-shadow: 0 0 32px rgba(255, 190, 50, 0.45);
+      box-shadow: 0 0 28px rgba(255, 190, 50, 0.45);
     }
 
-    @media (max-width: 560px) {
-      .hh-widget { padding: 20px 15px; }
+    @media (max-width: 580px) {
+      .hh-widget { padding: 18px 14px; }
       .hh-header { flex-direction: column; align-items: flex-start; }
       .hh-title { font-size: 22px; }
-      .hh-audio-btn { width: 100%; justify-content: center; }
+      .hh-controls-group { width: 100%; justify-content: space-between; }
+      .hh-btn { padding: 7px 12px; font-size: 10px; }
       .hh-unlock-text { font-size: 16px; }
-      .hh-subbar { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .hh-subbar { flex-direction: column; align-items: flex-start; gap: 5px; }
     }
   </style>
 </head>
-<body>
+<body class="theme-dark">
 
   <div class="hh-widget" id="hh-widget">
     <div class="hh-fireplace-bg"></div>
@@ -362,11 +411,21 @@
         <h1 class="hh-title">ШКАЛА УЮТА</h1>
       </div>
 
-      <button class="hh-audio-btn" id="hh-audio-btn" type="button">
-        <span>🔥</span>
-        <span id="hh-audio-label">ТРЕСК КАМИНА</span>
-        <div class="hh-eq"><span></span><span></span><span></span></div>
-      </button>
+      <div class="hh-controls-group">
+        <!-- Кнопка смены затемнения фона -->
+        <button class="hh-btn" id="hh-theme-toggle" type="button" title="Переключить светлый/тёмный фон">
+          <span id="hh-theme-icon">🌙</span>
+          <span id="hh-theme-text">ТЁМНЫЙ</span>
+        </button>
+
+        <!-- Кнопка треска камина -->
+        <button class="hh-btn hh-audio-btn" id="hh-audio-btn" type="button">
+          <span>🔥</span>
+          <span id="hh-audio-label">ТРЕСК ОЧАГА</span>
+          <div class="hh-eq"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+
       <audio id="hh-fire-sound" loop preload="none">
         <source src="https://actions.google.com/sounds/v1/ambiences/fire.ogg" type="audio/ogg">
       </audio>
@@ -430,10 +489,35 @@
 
   <script>
     (function() {
+      // ====================================================================
+      // 📌 ГЛАВНАЯ НАСТРОЙКА: ВПИШИТЕ КОЛИЧЕСТВО НАПИСАННЫХ ПОСТОВ СЮДА:
+      const CURRENT_POSTS = 30; // Поставьте 5, 10, 15, 20 или 30 для проверки!
+      // ====================================================================
+
       const MAX_POSTS = 30;
       const MIN_SENTENCES = 10;
 
-      // 1. Искры
+      // 1. Переключатель Тёмного/Светлого фона
+      const themeToggle = document.getElementById('hh-theme-toggle');
+      const themeIcon = document.getElementById('hh-theme-icon');
+      const themeText = document.getElementById('hh-theme-text');
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.body.classList.contains('theme-dark');
+        if (isDark) {
+          document.body.classList.remove('theme-dark');
+          document.body.classList.add('theme-light');
+          themeIcon.textContent = '☀️';
+          themeText.textContent = 'СВЕТЛЫЙ';
+        } else {
+          document.body.classList.remove('theme-light');
+          document.body.classList.add('theme-dark');
+          themeIcon.textContent = '🌙';
+          themeText.textContent = 'ТЁМНЫЙ';
+        }
+      });
+
+      // 2. Искры
       const embersBox = document.getElementById('hh-embers');
       for (let i = 0; i < 20; i++) {
         const spark = document.createElement('div');
@@ -447,7 +531,7 @@
         embersBox.appendChild(spark);
       }
 
-      // 2. Звук
+      // 3. Звук
       const audioBtn = document.getElementById('hh-audio-btn');
       const audioLabel = document.getElementById('hh-audio-label');
       const fireAudio = document.getElementById('hh-fire-sound');
@@ -457,15 +541,15 @@
         if (fireAudio.paused) {
           fireAudio.play();
           audioBtn.classList.add('playing');
-          audioLabel.textContent = 'ОЧАГ ГОРИТ';
+          audioLabel.textContent = 'ГОРИТ';
         } else {
           fireAudio.pause();
           audioBtn.classList.remove('playing');
-          audioLabel.textContent = 'ТРЕСК КАМИНА';
+          audioLabel.textContent = 'КАМИН';
         }
       });
 
-      // 3. Подсчет предложений в тестере
+      // 4. Подсчет предложений в тестере
       function countSentences(text) {
         if (!text) return 0;
         return text.split(/[.!?…]+/).filter(s => s.trim().length > 5).length;
@@ -490,45 +574,8 @@
         }
       });
 
-      // 4. Определение постов: либо из URL (?p=5), либо автоподсчет (если на одном домене)
-      function getPostCount() {
-        // Проверяем, задано ли число в ссылке фрейма: ?p=10 или ?posts=10
-        const urlParams = new URLSearchParams(window.location.search);
-        const paramPosts = urlParams.get('p') || urlParams.get('posts');
-        if (paramPosts !== null && !isNaN(parseInt(paramPosts, 10))) {
-          return parseInt(paramPosts, 10);
-        }
-
-        // Если параметра нет, пробуем прочитать родительскую страницу форума
-        try {
-          if (window.parent && window.parent.document !== document) {
-            const selectors = ['.postbody .content', '.postbody', '.post-content', '.post_body', '.message-body'];
-            let postNodes = [];
-            for (let sel of selectors) {
-              const found = window.parent.document.querySelectorAll(sel);
-              if (found.length > 0) { postNodes = Array.from(found); break; }
-            }
-
-            let valid = 0;
-            // Пропускаем первый пост
-            for (let i = 1; i < postNodes.length; i++) {
-              const clone = postNodes[i].cloneNode(true);
-              clone.querySelectorAll('blockquote, .uncited, .quotebox, .codebox, script, style').forEach(el => el.remove());
-              const txt = clone.innerText || clone.textContent || '';
-              if (countSentences(txt) >= MIN_SENTENCES) valid++;
-            }
-            return valid;
-          }
-        } catch (e) {
-          // Если заблокировано политикой CORS
-          console.warn("Браузер ограничил доступ к родительскому форуму (CORS). Используйте параметр ссылки ?p=ЧИСЛО");
-        }
-
-        return 0;
-      }
-
       // 5. Отрисовка шкалы
-      const total = getPostCount();
+      const total = Math.max(0, CURRENT_POSTS);
       const percent = Math.min(Math.round((total / MAX_POSTS) * 100), 100);
       const ratio = percent / 100;
 
