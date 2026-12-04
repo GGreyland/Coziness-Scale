@@ -3,30 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Шкала Уюта Хижины — Виджет с Камином</title>
-  <!-- Современный шрифт с засечками Cormorant Garamond и минималистичный Montserrat -->
+  <title>Шкала Уюта</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* === ССЫЛКА НА КАРТИНКУ КАМИНА (можете заменить на свою или на GIF) === */
-      --fireplace-image: url('bg.png');
-
-      --warmth-ratio: 0; /* Меняется скриптом от 0 (холодно) до 1 (100% тепла) */
+      --fireplace-image: url('https://images.unsplash.com/photo-1544614372-97565502985d?auto=format&fit=crop&w=1200&q=85');
+      --warmth-ratio: 0;
       --glow-color: rgba(140, 195, 255, 0.25);
       --border-light: rgba(255, 255, 255, 0.25);
       --accent-gold: #ffcb7d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Внешний фон (прозрачный на форуме, переключаемый в демо-режиме) */
     body {
       background: transparent;
       font-family: 'Montserrat', sans-serif;
@@ -35,76 +27,51 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 20px 12px;
-      transition: background 0.5s ease;
+      padding: 10px;
+      overflow-x: hidden;
     }
 
-    body.preview-dark {
-      background: radial-gradient(circle at center, #1c1613 0%, #0b0908 100%);
-    }
-
-    body.preview-light {
-      background: radial-gradient(circle at center, #f6f2ed 0%, #dfd7cc 100%);
-    }
-
-    /* === ОСНОВНОЙ КОНТЕЙНЕР ВИДЖЕТА === */
     .hh-widget {
       position: relative;
       width: 100%;
       max-width: 680px;
-      padding: 32px;
+      padding: 30px;
       border-radius: 26px;
       background-color: #1a120e;
       border: 1px solid var(--border-light);
-      box-shadow: 
-        0 22px 50px rgba(0, 0, 0, 0.45),
-        0 0 55px var(--glow-color),
-        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 50px var(--glow-color), inset 0 1px 2px rgba(255, 255, 255, 0.35);
       color: #fdf8f2;
       overflow: hidden;
       transition: box-shadow 1.2s ease, border-color 1.2s ease;
       user-select: none;
     }
 
-    /* === ФОНОВАЯ КАРТИНКА КАМИНА С ЭФФЕКТОМ ЖИВОГО ОГНЯ === */
     .hh-fireplace-bg {
       position: absolute;
-      inset: -15px; /* Небольшой запас для плавного движения и размытия */
+      inset: -15px;
       background-image: var(--fireplace-image);
       background-size: cover;
       background-position: center center;
       z-index: 0;
-      /* Чем больше постов, тем ярче и теплее горит камин */
-      filter: 
-        brightness(calc(0.55 + var(--warmth-ratio) * 0.45)) 
-        saturate(calc(0.75 + var(--warmth-ratio) * 0.55))
-        contrast(1.08);
+      filter: brightness(calc(0.55 + var(--warmth-ratio) * 0.45)) saturate(calc(0.75 + var(--warmth-ratio) * 0.55));
       transition: filter 1.5s ease;
       animation: hh-fire-flicker 8s ease-in-out infinite alternate;
     }
 
     @keyframes hh-fire-flicker {
       0% { transform: scale(1); }
-      50% { transform: scale(1.03) translateY(-2px); }
       100% { transform: scale(1.06) translateY(2px); }
     }
 
-    /* Слой матового стекла и виньетки поверх картинки камина */
     .hh-glass-veil {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(20, 14, 11, 0.72) 0%,
-        rgba(28, 18, 12, 0.52) 50%,
-        rgba(18, 11, 8, 0.82) 100%
-      );
+      background: linear-gradient(180deg, rgba(20, 14, 11, 0.72) 0%, rgba(28, 18, 12, 0.52) 50%, rgba(18, 11, 8, 0.82) 100%);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
     }
 
-    /* Эффект морозного инея по углам (тает при заполнении шкалы) */
     .hh-frost-overlay {
       position: absolute;
       inset: 0;
@@ -117,7 +84,6 @@
       z-index: 2;
     }
 
-    /* === ЛЕТАЮЩИЕ ИСКРЫ === */
     .hh-embers {
       position: absolute;
       inset: 0;
@@ -136,13 +102,12 @@
     }
 
     @keyframes hh-float {
-      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      0% { transform: translateY(0) scale(1); opacity: 0; }
       20% { opacity: 0.9; }
       80% { opacity: 0.5; }
       100% { transform: translateY(-300px) translateX(28px) scale(0.1); opacity: 0; }
     }
 
-    /* === ШАПКА ВИДЖЕТА === */
     .hh-header {
       position: relative;
       z-index: 3;
@@ -150,8 +115,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
@@ -161,14 +126,14 @@
       font-weight: 600;
       letter-spacing: 3.5px;
       color: #ffd199;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
     .hh-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
       letter-spacing: 2px;
       color: #ffffff;
@@ -177,7 +142,6 @@
       text-shadow: 0 2px 15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 150, 50, 0.45);
     }
 
-    /* === КНОПКА ЗВУКА КАМИНА (МАТОВОЕ СТЕКЛО) === */
     .hh-audio-btn {
       display: inline-flex;
       align-items: center;
@@ -197,13 +161,6 @@
       cursor: pointer;
       transition: all 0.3s ease;
       white-space: nowrap;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .hh-audio-btn:hover {
-      background: rgba(255, 140, 40, 0.28);
-      border-color: rgba(255, 210, 150, 0.8);
-      transform: translateY(-1px);
     }
 
     .hh-audio-btn.playing {
@@ -226,7 +183,7 @@
       border-radius: 2px;
       animation: hh-eq-bar 0.7s infinite ease-in-out;
     }
-    .hh-eq span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .hh-eq span:nth-child(1) { height: 6px; }
     .hh-eq span:nth-child(2) { height: 12px; animation-delay: 0.2s; }
     .hh-eq span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
 
@@ -235,7 +192,6 @@
       50% { transform: scaleY(1); }
     }
 
-    /* === ВНУТРЕННЯЯ КАРТОЧКА МАТОВОГО СТЕКЛА ДЛЯ ШКАЛЫ === */
     .hh-progress-wrap {
       position: relative;
       z-index: 3;
@@ -245,7 +201,7 @@
       backdrop-filter: blur(14px) saturate(130%);
       -webkit-backdrop-filter: blur(14px) saturate(130%);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     }
 
     .hh-stats-row {
@@ -255,16 +211,8 @@
       margin-bottom: 10px;
     }
 
-    .hh-counter-label {
-      font-size: 13px;
-      color: #efe2d5;
-    }
-
-    .hh-counter-label strong {
-      color: var(--accent-gold);
-      font-weight: 600;
-      font-size: 16px;
-    }
+    .hh-counter-label { font-size: 13px; color: #efe2d5; }
+    .hh-counter-label strong { color: var(--accent-gold); font-weight: 600; font-size: 16px; }
 
     .hh-percent-value {
       font-family: 'Cormorant Garamond', serif;
@@ -287,37 +235,16 @@
     }
 
     .hh-bar-fill {
-      position: relative;
       height: 100%;
       width: 0%;
       border-radius: 10px;
       background: linear-gradient(90deg, #b03a07 0%, #ff6a00 55%, #ffda75 100%);
       box-shadow: 0 0 20px rgba(255, 130, 20, 0.8);
       transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
     }
 
-    .hh-bar-fill::after {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 30px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
-      filter: blur(2px);
-    }
-
-    .hh-milestones-markers {
-      position: relative;
-      height: 10px;
-      margin-top: 6px;
-    }
-    .hh-marker {
-      position: absolute;
-      top: 0;
-      transform: translateX(-50%);
-      font-size: 9px;
-      color: rgba(255, 255, 255, 0.55);
-    }
+    .hh-milestones-markers { position: relative; height: 12px; margin-top: 6px; }
+    .hh-marker { position: absolute; top: 0; transform: translateX(-50%); font-size: 9px; color: rgba(255, 255, 255, 0.55); }
 
     .hh-subbar {
       display: flex;
@@ -336,11 +263,8 @@
       font-size: 11px;
       cursor: pointer;
       text-decoration: underline;
-      text-underline-offset: 3px;
     }
-    .hh-check-toggle:hover { color: #ffffff; }
 
-    /* === МИНИ-ПРОВЕРКА ПОСТА НА 10 ПРЕДЛОЖЕНИЙ === */
     .hh-checker-box {
       display: none;
       position: relative;
@@ -350,10 +274,9 @@
       border-radius: 14px;
       background: rgba(15, 10, 8, 0.72);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .hh-checker-box.open { display: block; animation: hh-fade-in 0.3s ease; }
+    .hh-checker-box.open { display: block; }
 
     .hh-checker-textarea {
       width: 100%;
@@ -368,17 +291,14 @@
       resize: vertical;
       outline: none;
     }
-    .hh-checker-textarea:focus { border-color: var(--accent-gold); }
 
     .hh-checker-result {
       margin-top: 8px;
       font-size: 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
 
-    /* === ПОДСВЕЧИВАЮЩИЕСЯ НАДПИСИ-НАГРАДЫ (МАТОВОЕ СТЕКЛО) === */
     .hh-unlocks {
       position: relative;
       z-index: 3;
@@ -394,35 +314,23 @@
       gap: 14px;
       padding: 13px 18px;
       border-radius: 14px;
-      background: linear-gradient(90deg, rgba(40, 24, 14, 0.76) 0%, rgba(25, 16, 11, 0.65) 100%);
+      background: linear-gradient(90deg, rgba(40, 24, 14, 0.78) 0%, rgba(25, 16, 11, 0.65) 100%);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 185, 95, 0.38);
       border-left: 3px solid #ffaa44;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 145, 35, 0.25);
-      animation: hh-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .hh-unlock-card.active { display: flex; }
 
-    .hh-unlock-card.active {
-      display: flex;
-    }
-
-    .hh-unlock-icon {
-      font-size: 20px;
-      filter: drop-shadow(0 0 8px rgba(255, 180, 60, 0.9));
-      flex-shrink: 0;
-    }
-
+    .hh-unlock-icon { font-size: 20px; flex-shrink: 0; }
     .hh-unlock-text {
       font-family: 'Cormorant Garamond', serif;
       font-size: 19px;
       font-weight: 700;
       color: #fff6eb;
-      letter-spacing: 0.4px;
-      text-shadow: 0 0 12px rgba(255, 180, 75, 0.95), 0 0 24px rgba(255, 115, 15, 0.65);
+      text-shadow: 0 0 12px rgba(255, 180, 75, 0.95);
     }
 
-    /* Финальная награда на 30 постов */
     .hh-unlock-card.jackpot {
       background: linear-gradient(90deg, rgba(75, 42, 12, 0.85) 0%, rgba(45, 22, 10, 0.75) 100%);
       border-color: rgba(255, 215, 90, 0.65);
@@ -430,79 +338,28 @@
       box-shadow: 0 0 32px rgba(255, 190, 50, 0.45);
     }
 
-    .hh-unlock-card.jackpot .hh-unlock-text {
-      color: #ffffff;
-      text-shadow: 0 0 16px rgba(255, 225, 120, 1), 0 0 30px rgba(255, 160, 30, 0.85);
-    }
-
-    @keyframes hh-fade-in {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* === ДЕМО-ПАНЕЛЬ ДЛЯ ТЕСТИРОВАНИЯ В БРАУЗЕРЕ === */
-    .hh-demo-toolbar {
-      margin-top: 18px;
-      padding: 12px 20px;
-      border-radius: 16px;
-      background: rgba(25, 22, 20, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2d4c6;
-      font-size: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      max-width: 680px;
-      width: 100%;
-      justify-content: space-between;
-    }
-
-    .hh-demo-toolbar input[type="range"] {
-      accent-color: #ff9d3b;
-      cursor: pointer;
-    }
-
-    .hh-theme-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    /* === АДАПТАЦИЯ ПОД СМАРТФОНЫ === */
     @media (max-width: 560px) {
-      .hh-widget { padding: 22px 16px; border-radius: 20px; }
+      .hh-widget { padding: 20px 15px; }
       .hh-header { flex-direction: column; align-items: flex-start; }
-      .hh-title { font-size: 23px; }
+      .hh-title { font-size: 22px; }
       .hh-audio-btn { width: 100%; justify-content: center; }
-      .hh-progress-wrap { padding: 16px; }
-      .hh-percent-value { font-size: 28px; }
       .hh-unlock-text { font-size: 16px; }
       .hh-subbar { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .hh-demo-toolbar { flex-direction: column; align-items: stretch; text-align: center; }
     }
   </style>
 </head>
-<body class="preview-dark">
+<body>
 
-  <!-- САМ ВИДЖЕТ -->
   <div class="hh-widget" id="hh-widget">
-    <!-- Фоновое изображение камина + матовая вуаль + тающий иней -->
     <div class="hh-fireplace-bg"></div>
     <div class="hh-glass-veil"></div>
     <div class="hh-frost-overlay"></div>
     <div class="hh-embers" id="hh-embers"></div>
 
-    <!-- Шапка -->
     <header class="hh-header">
       <div>
-        <span class="hh-eyebrow">ЛЕДЯНАЯ ХИЖИНА ПУФФЕНДУЯ</span>
-        <h1 class="hh-title">ШКАЛА УЮТА ОЧАГА</h1>
+        <span class="hh-eyebrow">ЛЕДЯНАЯ ХИЖИНА</span>
+        <h1 class="hh-title">ШКАЛА УЮТА</h1>
       </div>
 
       <button class="hh-audio-btn" id="hh-audio-btn" type="button">
@@ -515,7 +372,6 @@
       </audio>
     </header>
 
-    <!-- Карточка матового стекла со шкалой -->
     <section class="hh-progress-wrap">
       <div class="hh-stats-row">
         <span class="hh-counter-label">Согревающих постов: <strong id="hh-post-count">0</strong> из 30</span>
@@ -540,7 +396,6 @@
       </div>
     </section>
 
-    <!-- Мини-калькулятор предложений для игроков -->
     <div class="hh-checker-box" id="hh-checker-box">
       <textarea class="hh-checker-textarea" id="hh-checker-input" placeholder="Вставьте сюда текст вашего поста, чтобы проверить количество предложений..."></textarea>
       <div class="hh-checker-result">
@@ -549,7 +404,6 @@
       </div>
     </div>
 
-    <!-- Подсвечивающиеся надписи при достижении целей -->
     <div class="hh-unlocks" id="hh-unlocks">
       <div class="hh-unlock-card" data-req="5">
         <span class="hh-unlock-icon">🍹</span>
@@ -574,28 +428,14 @@
     </div>
   </div>
 
-  <!-- ПАНЕЛЬ ТЕСТИРОВАНИЯ (Видна только при открытии файла вне форума) -->
-  <div class="hh-demo-toolbar" id="hh-demo-toolbar">
-    <div>
-      <strong>Предпросмотр:</strong> двигайте ползунок (0–30 постов)
-    </div>
-    <div style="display:flex; align-items:center; gap:10px; justify-content:center;">
-      <input type="range" id="hh-demo-slider" min="0" max="30" value="0">
-      <button type="button" class="hh-theme-btn" id="hh-theme-switch">Светлый / Тёмный фон</button>
-    </div>
-  </div>
-
   <script>
     (function() {
-      // === ОСНОВНЫЕ НАСТРОЙКИ ===
-      const MAX_POSTS = 30;           // 30 постов = 100%
-      const MIN_SENTENCES = 10;       // Минимум предложений в посте
-      const MANUAL_OFFSET = 0;        // Ручная прибавка постов (например, с 1-й страницы темы)
-      const HIDE_DEMO_BAR = false;    // Поставьте true, если хотите навсегда скрыть нижнюю панель предпросмотра
+      const MAX_POSTS = 30;
+      const MIN_SENTENCES = 10;
 
-      // === 1. ГЕНЕРАЦИЯ ФОНОВЫХ ИСКР ===
+      // 1. Искры
       const embersBox = document.getElementById('hh-embers');
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < 20; i++) {
         const spark = document.createElement('div');
         spark.className = 'hh-ember';
         const size = Math.random() * 5 + 2.5;
@@ -607,7 +447,7 @@
         embersBox.appendChild(spark);
       }
 
-      // === 2. ЗВУК ТРЕСКА КАМИНА ===
+      // 2. Звук
       const audioBtn = document.getElementById('hh-audio-btn');
       const audioLabel = document.getElementById('hh-audio-label');
       const fireAudio = document.getElementById('hh-fire-sound');
@@ -625,23 +465,19 @@
         }
       });
 
-      // === 3. ФУНКЦИЯ ПОДСЧЕТА ПРЕДЛОЖЕНИЙ В ТЕКСТЕ ===
+      // 3. Подсчет предложений в тестере
       function countSentences(text) {
         if (!text) return 0;
         return text.split(/[.!?…]+/).filter(s => s.trim().length > 5).length;
       }
 
-      // === 4. МИНИ-КАЛЬКУЛЯТОР ПОСТА ДЛЯ ИГРОКОВ ===
       const checkToggle = document.getElementById('hh-check-toggle');
       const checkerBox = document.getElementById('hh-checker-box');
       const checkerInput = document.getElementById('hh-checker-input');
       const checkerCount = document.getElementById('hh-checker-count');
       const checkerStatus = document.getElementById('hh-checker-status');
 
-      checkToggle.addEventListener('click', () => {
-        checkerBox.classList.toggle('open');
-      });
-
+      checkToggle.addEventListener('click', () => checkerBox.classList.toggle('open'));
       checkerInput.addEventListener('input', () => {
         const count = countSentences(checkerInput.value);
         checkerCount.textContent = `Предложений: ${count} / ${MIN_SENTENCES}`;
@@ -654,105 +490,70 @@
         }
       });
 
-      // === 5. АВТОМАТИЧЕСКИЙ ПОИСК ПОСТОВ НА ФОРУМЕ ===
-      function scanForumPosts() {
-        const selectors = [
-          '.post-content', '.postbody', '.post_body',
-          '.message-body', '.postcolor', '.entry-content', '.post_content'
-        ];
+      // 4. Определение постов: либо из URL (?p=5), либо автоподсчет (если на одном домене)
+      function getPostCount() {
+        // Проверяем, задано ли число в ссылке фрейма: ?p=10 или ?posts=10
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramPosts = urlParams.get('p') || urlParams.get('posts');
+        if (paramPosts !== null && !isNaN(parseInt(paramPosts, 10))) {
+          return parseInt(paramPosts, 10);
+        }
 
-        let docsToScan = [document];
+        // Если параметра нет, пробуем прочитать родительскую страницу форума
         try {
           if (window.parent && window.parent.document !== document) {
-            docsToScan.push(window.parent.document);
-          }
-        } catch (e) {}
-
-        let postNodes = [];
-        for (let doc of docsToScan) {
-          for (let sel of selectors) {
-            const found = doc.querySelectorAll(sel);
-            if (found.length > 0) {
-              postNodes = Array.from(found);
-              break;
+            const selectors = ['.postbody .content', '.postbody', '.post-content', '.post_body', '.message-body'];
+            let postNodes = [];
+            for (let sel of selectors) {
+              const found = window.parent.document.querySelectorAll(sel);
+              if (found.length > 0) { postNodes = Array.from(found); break; }
             }
+
+            let valid = 0;
+            // Пропускаем первый пост
+            for (let i = 1; i < postNodes.length; i++) {
+              const clone = postNodes[i].cloneNode(true);
+              clone.querySelectorAll('blockquote, .uncited, .quotebox, .codebox, script, style').forEach(el => el.remove());
+              const txt = clone.innerText || clone.textContent || '';
+              if (countSentences(txt) >= MIN_SENTENCES) valid++;
+            }
+            return valid;
           }
-          if (postNodes.length > 0) break;
+        } catch (e) {
+          // Если заблокировано политикой CORS
+          console.warn("Браузер ограничил доступ к родительскому форуму (CORS). Используйте параметр ссылки ?p=ЧИСЛО");
         }
 
-        if (postNodes.length === 0) return null;
-
-        let validPosts = 0;
-        for (let i = 1; i < postNodes.length; i++) {
-          const clone = postNodes[i].cloneNode(true);
-          clone.querySelectorAll('blockquote, .quote-box, .code-box, script, style').forEach(el => el.remove());
-          const rawText = clone.innerText || clone.textContent || '';
-          if (countSentences(rawText) >= MIN_SENTENCES) {
-            validPosts++;
-          }
-        }
-        return validPosts + MANUAL_OFFSET;
+        return 0;
       }
 
-      // === 6. ОБНОВЛЕНИЕ ШКАЛЫ И НАГРАД ===
-      function renderWidget(postCount) {
-        const clampedPosts = Math.max(0, postCount);
-        const percent = Math.min(Math.round((clampedPosts / MAX_POSTS) * 100), 100);
-        const ratio = percent / 100;
+      // 5. Отрисовка шкалы
+      const total = getPostCount();
+      const percent = Math.min(Math.round((total / MAX_POSTS) * 100), 100);
+      const ratio = percent / 100;
 
-        document.getElementById('hh-post-count').textContent = clampedPosts;
-        document.getElementById('hh-percent-text').textContent = percent + '%';
-        document.getElementById('hh-bar-fill').style.width = percent + '%';
+      document.getElementById('hh-post-count').textContent = total;
+      document.getElementById('hh-percent-text').textContent = percent + '%';
+      document.getElementById('hh-bar-fill').style.width = percent + '%';
 
-        // Плавная смена температуры виджета и яркости фонового камина
-        const root = document.documentElement;
-        root.style.setProperty('--warmth-ratio', ratio.toFixed(2));
-        if (percent === 0) {
-          root.style.setProperty('--glow-color', 'rgba(140, 195, 255, 0.25)');
-          root.style.setProperty('--border-light', 'rgba(200, 230, 255, 0.25)');
-        } else if (percent < 50) {
-          root.style.setProperty('--glow-color', 'rgba(255, 160, 60, 0.32)');
-          root.style.setProperty('--border-light', 'rgba(255, 195, 130, 0.35)');
-        } else {
-          root.style.setProperty('--glow-color', 'rgba(255, 115, 25, 0.5)');
-          root.style.setProperty('--border-light', 'rgba(255, 180, 90, 0.5)');
-        }
-
-        // Показываем подсвечивающиеся надписи (5, 10, 15, 20, 30)
-        document.querySelectorAll('.hh-unlock-card').forEach(card => {
-          const req = parseInt(card.getAttribute('data-req'), 10);
-          if (clampedPosts >= req) {
-            card.classList.add('active');
-          } else {
-            card.classList.remove('active');
-          }
-        });
-      }
-
-      // === 7. ИНИЦИАЛИЗАЦИЯ И ДЕМО-ПАНЕЛЬ ===
-      const demoToolbar = document.getElementById('hh-demo-toolbar');
-      const demoSlider = document.getElementById('hh-demo-slider');
-      const themeSwitch = document.getElementById('hh-theme-switch');
-
-      const detectedForumPosts = scanForumPosts();
-
-      if (detectedForumPosts !== null || HIDE_DEMO_BAR) {
-        demoToolbar.style.display = 'none';
-        document.body.classList.remove('preview-dark', 'preview-light');
-        document.body.style.minHeight = 'auto';
-        document.body.style.padding = '0';
-        renderWidget(detectedForumPosts || MANUAL_OFFSET);
+      const root = document.documentElement;
+      root.style.setProperty('--warmth-ratio', ratio.toFixed(2));
+      if (percent === 0) {
+        root.style.setProperty('--glow-color', 'rgba(140, 195, 255, 0.25)');
+        root.style.setProperty('--border-light', 'rgba(200, 230, 255, 0.25)');
+      } else if (percent < 50) {
+        root.style.setProperty('--glow-color', 'rgba(255, 160, 60, 0.32)');
+        root.style.setProperty('--border-light', 'rgba(255, 195, 130, 0.35)');
       } else {
-        renderWidget(MANUAL_OFFSET);
-        demoSlider.value = MANUAL_OFFSET;
-        demoSlider.addEventListener('input', (e) => {
-          renderWidget(parseInt(e.target.value, 10));
-        });
-        themeSwitch.addEventListener('click', () => {
-          document.body.classList.toggle('preview-dark');
-          document.body.classList.toggle('preview-light');
-        });
+        root.style.setProperty('--glow-color', 'rgba(255, 115, 25, 0.5)');
+        root.style.setProperty('--border-light', 'rgba(255, 180, 90, 0.5)');
       }
+
+      document.querySelectorAll('.hh-unlock-card').forEach(card => {
+        const req = parseInt(card.getAttribute('data-req'), 10);
+        if (total >= req) card.classList.add('active');
+        else card.classList.remove('active');
+      });
     })();
   </script>
 </body>
